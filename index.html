@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Eight Ball</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <main class="hero">
+    
+    <!-- VIEW 1: WELCOME SCREEN -->
+    <section id="view-welcome" class="view active" aria-labelledby="welcome-title">
+      <div class="content">
+        <!-- Title -->
+        <h2 class="title">Magic Eight Ball</h2>
+
+        <!-- Main heading for Welcome screen -->
+        <h1 id="welcome-title" class="h1">Welcome</h1>
+        
+        <!-- Instruction text -->
+        <p class="sub">Please enter your name to begin.</p>
+        
+        <!-- Name input field -->
+        <input id="nameInput" class="input" type="text" placeholder="Your name" autocomplete="name">
+        
+        <!-- Save button to store the user's name -->
+        <div class="actions">
+          <button id="saveName" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </section>
+
+   <!-- VIEW 2: ASK A QUESTION -->
+<section id="view-question" class="view" aria-labelledby="question-title">
+  <div class="content">
+    
+    <!-- Main heading for the Ask a Question view -->
+    <h1 id="question-title" class="h1">Ask a Question</h1>
+    
+    <!-- Personalized greeting (updates with the user's name) -->
+    <p class="sub" id="greeting">Hello.</p>
+    
+    <!-- Text input for the user to type their question -->
+    <input id="questionInput" class="input" type="text" placeholder="Type your question">
+    
+    <!-- Action buttons: one to get the 8-Ball answer, one to go back to the Welcome view -->
+    <div class="actions">
+      <button id="ask" class="btn btn-primary">Get Answer</button>
+      <button id="backToWelcome" class="btn btn-ghost">Back</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: ANSWER DISPLAY -->
+<section id="view-answer" class="view" aria-labelledby="answer-title">
+  <div class="content">
+    
+    <!-- Main heading for the Answer view -->
+    <h1 id="answer-title" class="h1">Answer</h1>
+    
+    <!-- Area where the Magic 8-Ball's answer will be displayed -->
+    <div id="answerText" class="answer-text">—</div>
+    
+    <!-- Divider for visual separation -->
+    <div class="divider"></div>
+    
+    <!-- Action buttons: one to ask another question, one to reset to the Welcome view -->
+    <div class="actions">
+      <button id="askAnother" class="btn btn-primary">Ask Another</button>
+      <button id="reset" class="btn btn-outline">Reset</button>
+    </div>
+  </div>
+</section>
+  
+  </main>
+</body>
+</html>

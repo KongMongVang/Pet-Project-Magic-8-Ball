@@ -1,0 +1,135 @@
+/* DESIGN TOKENS */
+/* Global variables for colours, layout sizes, and background offsets */
+:root {
+  --text: #000;
+  --muted: #444;
+  --divider: #ddd;
+  --input-border: #ccc;
+  --right-max: 480px;
+  --img-shift-x: -220px;
+  --img-shift-y:  60px;
+}
+
+/* BASE STYLES */
+* { box-sizing: border-box; } /* Include padding/border in element width */
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+/* HERO LAYOUT */
+/* Fullscreen main section layout */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center; /* Vertically centre content */
+  justify-content: flex-end; /* Push content to right side */
+  position: relative;
+}
+
+/* Fullscreen background image layer */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* Stretch to cover full hero */
+  background-image: url("../images/magicBall.png");
+  background-repeat: no-repeat;
+  background-size: cover; 
+  background-position: calc(50% + var(--img-shift-x)) calc(50% + var(--img-shift-y));
+  pointer-events: none; /* Background doesn't block clicks */
+  z-index: 0; /* Behind all content */
+}
+
+/* VIEW SECTIONS */
+/* Hidden by default */
+.view {
+  display: none;
+  position: relative;
+  width: min(90vw, var(--right-max));
+  margin-right: 45px;
+  z-index: 1;
+}
+.view.active { display: block; }
+
+.content { text-align: left; }
+
+/* DROP-IN TITLE ANIMATION */
+.title {
+  font-size: 0.95rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 0 0 .5rem;
+  line-height: 1.2;
+  /* Gradient text effect */
+  background: linear-gradient(90deg, #9aa0a6, #c9ccd1, #9aa0a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #9aa0a6;
+  /* Start hidden and high above then animates in */
+  opacity: 0;
+  transform: translateY(-80px); 
+  animation: dropIn 1.2s ease-out forwards;
+}
+
+/* Keyframes for smooth drop-down entrance */
+@keyframes dropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px); /* Higher starting point */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TEXT & DIVIDERS */
+.h1 { font-size: 2rem; margin: 0 0 .5rem; }
+.sub { color: var(--muted); margin: 0 0 2.5rem; } 
+.answer-text { font-size: 1.4rem; }
+.divider { height: 1px; background: var(--divider); margin: 1.25rem 0; }
+
+/* FORM ELEMENTS */
+.input {
+  width: 80%;
+  padding: 0.5rem 0.75rem;
+  margin: .75rem 0 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fff;
+  color: #000;
+}
+
+/* BUTTON STYLES */
+.actions { display: flex; gap: .6rem; align-items: center; }
+
+.btn {
+  padding: .6rem .9rem;
+  border-radius: 10px;
+  border: 1px solid #000;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+.btn-ghost,
+.btn-outline { background: transparent; }
+
+/* RESPONSIVE STYLES */
+@media (max-width: 820px) {
+  .hero { justify-content: center; } /* Centre content for small screens */
+  .hero::before {
+    opacity: .15; /* Faint background */
+    background-position: center top;
+  }
+  .view { margin: 0 24px; width: min(95vw, var(--right-max)); }
+}
